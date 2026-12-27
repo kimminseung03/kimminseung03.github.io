@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>김민승, 풀스택 개발자</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="신입 풀스택 개발자 김민승의 포트폴리오. React와 Spring Boot로 만든 웹 게임 환승인생, 로그인 토큰과 채팅 고도화, 여행 예약 사이트 GOTT를 소개합니다.">
+<link rel="canonical" href="https://kimminseung03.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://kimminseung03.github.io/">
+<meta property="og:title" content="김민승, 풀스택 개발자">
+<meta property="og:description" content="화면부터 서버까지 직접 만든 프로젝트를 소개합니다.">
+<meta property="og:image" content="https://kimminseung03.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 색은 여기서 바꿉니다 */
+:root{color-scheme:light;--main:#1f4e8c;--ink:#15181d;--sub:#565e6b;--line:#e3e7ed;--pale:#edf2f8;--ok:#177245}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+ul,ol{list-style:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+html{scroll-padding-top:96px}
+body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:#fff;letter-spacing:-.011em}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+.in{width:min(1072px,100% - 48px);margin-inline:auto}
+p,dd{text-wrap:pretty}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;z-index:9;background:#fff;padding:8px 14px}
+
+/* 위쪽 메뉴 */
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.top a{text-decoration:none}
+.top .nm{font-size:19px;font-weight:700}
+.top nav{display:flex;gap:4px}
+.top nav a{padding:10px 13px;font-size:16px;font-weight:500;border-radius:8px}
+.top nav a:hover{background:var(--pale)}
+
+/* 소개 */
+.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px 56px;padding:84px 0 76px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(60px,7vw,96px);font-weight:800;letter-spacing:-.055em;line-height:1.08}
+.job{margin-top:18px;font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.35}
+.hero .say{font-size:19px;line-height:1.75}
+.btn{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border:1px solid #cfd6df;border-radius:10px;font-weight:600;text-decoration:none}
+.btn a:hover{border-color:var(--main);color:var(--main)}
+.btn a:first-child{background:var(--main);border-color:var(--main);color:#fff}
+.btn a:first-child:hover{background:#173d70}
+.mail{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}
+
+section{padding-top:76px}
+h2{font-size:32px;font-weight:800;letter-spacing:-.045em;line-height:1.35}
+
+/* 프로젝트 카드 */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:28px}
+.card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:border-color .15s}
+.card:hover{border-color:var(--main)}
+.card:hover .go{transform:translateX(4px)}
+.th{height:276px;background:var(--pale);display:grid;align-items:center;padding:20px;overflow:hidden}
+.th img{width:100%;height:236px;object-fit:cover;object-position:0 0;border-radius:10px;border:1px solid #d5dde7}
+.ps{width:min(360px,100%);margin-inline:auto;background:#fff;border-radius:12px;padding:20px 22px 18px;font-size:16px;line-height:1.5}
+.ps>b{display:block;font-weight:600;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:22px minmax(0,1fr) 44px;gap:10px;align-items:center;margin-top:8px}
+.bar i{height:12px;border-radius:6px;background:#e6ebf1;overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--n);border-radius:6px;background:var(--c)}
+.bar strong{text-align:right;font-weight:700}
+.eq{display:grid;gap:6px}
+.eq span{border:1px solid #cfd6df;border-radius:8px;padding:7px 12px;font-weight:500}
+.good{display:flex;align-items:center;gap:7px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);color:var(--ok);font-weight:600}
+.eq+.good{border:0;padding-top:0;margin-top:10px}
+.good svg{width:18px;height:18px}
+.bd{flex:1;display:flex;flex-direction:column;padding:24px 24px 22px}
+.bd .st{margin:0 0 4px;font-size:15.5px;font-weight:600;color:var(--main)}
+.bd h3{display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.4}
+.go{transition:transform .15s}
+.bd p{margin:10px 0 18px;font-size:16.5px}
+.bd small{margin-top:auto;font-size:15px;line-height:1.55;color:var(--sub)}
+
+/* 구성도 */
+.lead{margin-top:8px}
+.fig{margin-top:26px;background:var(--pale);border-radius:18px;padding:20px}
+.fig>div{background:#fff;border-radius:12px;padding:28px 26px 22px}
+/* 시스템 구성도. 글자 크기는 --af, 색은 아래 값으로 바꿉니다 */
+.ar{--af:17px;--al:currentColor;--az:currentColor;--ab:transparent;--as:inherit;--ah:#000;--ai:#fff;--aw:1.5px;--ar:0;--ah:var(--main);--as:var(--sub);--al:#8794a6;--az:#cdd6e1;--ab:#fff;--ar:9px;--af:16.5px;--aw:1px;container-type:inline-size;font-size:var(--af);margin:0;padding:0;width:100%;text-align:left;letter-spacing:-.02em}
+.ar *{margin:0}
+.ar-z{border:var(--aw) solid var(--az);border-radius:var(--ar);padding:.7em}
+.ar b{display:block;font-size:.9em;font-weight:700;line-height:1.4;padding:0 .15em .5em}
+.ar-b,.ar-s{display:grid;gap:.5em}
+.ar-b{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.ar-n{display:grid;grid-template-columns:1.55em minmax(0,1fr);gap:.6em;align-items:start;padding:.65em .7em;border:var(--aw) solid var(--al);border-radius:var(--ar);background:var(--ab);transition:opacity .2s}
+.ar-n svg{display:block;width:1.55em;height:1.55em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ar .ar-n svg *{fill:none;stroke-width:1.7;stroke-dasharray:none}
+.ar-n strong{display:block;font-size:1em;font-weight:700;line-height:1.4}
+.ar-n span{display:block;text-wrap:balance;font-size:.9em;font-weight:500;line-height:1.45;color:var(--as)}
+.ar-n.me{background:var(--ah);border-color:var(--ah);color:var(--ai)}
+.ar-n.me span{color:inherit}
+.ar-l{display:flex;justify-content:center;gap:2.4em;padding:.3em 0;font-size:.9em;font-weight:600;line-height:1.3}
+.ar-l>div{display:flex;align-items:center;gap:.6em}
+.ar-l i{flex:none;order:-1;position:relative;width:2px;height:2.3em;background:var(--al)}
+.ar-l i::before,.ar-l i::after{content:"";position:absolute;left:-4px;width:10px;height:10px;border:solid var(--al);border-width:2px 2px 0 0}
+.ar-l i::before{top:1px;transform:rotate(-45deg)}
+.ar-l i::after{bottom:1px;transform:rotate(135deg)}
+.ar-l.one i::before{display:none}
+.ar-d{display:grid;gap:.1em 1.4em;margin-top:.6em;padding:.7em .85em;border:var(--aw) dashed var(--az);border-radius:var(--ar);font-size:.95em}
+.ar-d b{padding:0;font-size:1em}
+.ar-d ol{display:flex;flex-wrap:wrap;gap:.1em 0;list-style:none;padding:0}
+.ar-d li{display:flex;align-items:center;font-weight:500;line-height:1.6;padding:0;border:0}
+.ar-d li+li::before{content:"";flex:none;width:8px;height:8px;border:solid var(--al);border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 .85em 0 .6em}
+.ar-c{margin-top:.6em;font-size:.9em;font-weight:500;line-height:1.55;color:var(--as)}
+@container (min-width:560px){.ar-d{grid-template-columns:auto minmax(0,1fr)}
+.ar-mini .ar-g{display:flex;align-items:center}
+.ar-mini .ar-g>.ar-n{flex:1 1 0}
+.ar-mini .ar-s{flex:1.15 1 0;gap:.4em}
+.ar-mini .ar-n{padding:.5em .55em;gap:.3em;grid-template-columns:minmax(0,1fr)}
+.ar-mini .ar-l{flex:0 0 2em;padding:0 .25em}
+.ar-mini .ar-l>div{width:100%}
+.ar-mini .ar-l span{display:none}
+.ar-mini .ar-l i{width:100%;height:2px}
+.ar-mini .ar-l i::before{top:-4px;left:1px;transform:rotate(-135deg)}
+.ar-mini .ar-l i::after{top:-4px;bottom:auto;left:auto;right:1px;transform:rotate(45deg)}}
+@container (min-width:880px){.ar:not(.ar-mini) .ar-g{display:grid;grid-template-columns:minmax(0,.66fr) 4.2em minmax(0,1.16fr) 6.6em minmax(0,1.2fr) 6.8em minmax(0,1.18fr)}
+.ar:not(.ar-mini) .ar-b{grid-template-columns:minmax(0,1fr)}
+.ar:not(.ar-mini) .ar-u{align-self:center}
+.ar:not(.ar-mini) .ar-z{height:100%;display:flex;flex-direction:column}
+.ar:not(.ar-mini) .ar-b{flex:1;grid-auto-rows:1fr}
+.ar:not(.ar-mini) .ar-b .ar-n{align-content:center}
+.ar:not(.ar-mini) .ar-s{grid-template-rows:auto 1fr}
+.ar:not(.ar-mini) :is(.ar-n,.ar-u .ar-n){grid-template-columns:minmax(0,1fr);gap:.3em}
+.ar-u .ar-n{text-align:center;justify-items:center}
+.ar:not(.ar-mini) .ar-l{flex-direction:column;gap:2.6em;padding:0 .5em;text-align:center}
+.ar:not(.ar-mini) .ar-l>div{flex-direction:column;gap:.45em}
+.ar:not(.ar-mini) .ar-l i{order:0;width:100%;height:2px}
+.ar:not(.ar-mini) .ar-l i::before{top:-4px;left:1px;transform:rotate(-135deg)}
+.ar:not(.ar-mini) .ar-l i::after{top:-4px;bottom:auto;left:auto;right:1px;transform:rotate(45deg)}}
+@container (min-width:1060px){.ar:not(.ar-mini) .ar-z .ar-n{grid-template-columns:1.55em minmax(0,1fr);gap:.6em}}
+@container (min-width:800px){.ar-mini .ar-n{grid-template-columns:1.55em minmax(0,1fr);gap:.5em}
+.ar-mini .ar-l{flex-basis:2.4em}}
+
+/* 줄 목록 */
+.rows{margin-top:24px;border-top:1px solid var(--line)}
+.rows>div{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:4px 24px;padding:19px 0;border-bottom:1px solid var(--line)}
+.rows dt{font-weight:700}
+.rows span{color:var(--sub);font-variant-numeric:tabular-nums}
+
+/* 프로젝트 자세히 */
+.pj{padding:44px 0 0}
+.pj .c{width:min(760px,100%);margin-inline:auto}
+.back{display:inline-flex;align-items:center;gap:9px;padding:8px 0;color:var(--sub);font-weight:500;text-decoration:none}
+.back:hover{color:var(--main)}
+.pj h1{margin-top:26px;font-size:clamp(38px,4.6vw,54px);letter-spacing:-.045em;line-height:1.2}
+.pj h1:focus{outline:0}
+.pj .role{margin-top:12px;font-weight:600;color:var(--main)}
+.pj .say{margin-top:14px;font-size:19px;line-height:1.75}
+.pj section{padding-top:64px}
+.pj h2{font-size:28px}
+.pj h2+p{margin-top:12px}
+.pj section p a{text-underline-offset:5px;text-decoration-thickness:1px}
+.wide{margin-top:24px}
+.wide img{width:100%;border:1px solid var(--line);border-radius:12px}
+.wide figcaption{margin-top:8px;font-size:15.5px;color:var(--sub)}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px;margin-top:24px}
+.feats img{width:100%;border:1px solid var(--line);border-radius:12px;aspect-ratio:736/458;object-fit:cover;object-position:top}
+.feats h3{margin-top:14px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.45}
+.list,.feats ul{margin-top:6px}
+.list li,.feats li{position:relative;padding-left:16px;font-size:16.5px}
+.list li+li,.feats li+li{margin-top:4px}
+.list li::before,.feats li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--main)}
+.list b{font-weight:700}
+.note{margin-top:20px;font-size:15.5px;color:var(--sub)}
+.cmp{width:100%;margin-top:22px;border-collapse:collapse;border-top:1px solid var(--line)}
+.cmp th,.cmp td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font-size:15.5px;font-weight:600;color:var(--sub)}
+.cmp tbody th{width:22%;font-weight:700}
+.cmp td{width:39%}
+.cmp td:last-child{padding-right:0;font-weight:600}
+.pb{padding:28px 0;border-bottom:1px solid var(--line)}
+.pb:first-of-type{padding-top:22px}
+.pb h3{font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.45}
+.qav{margin-top:10px}
+.qav div{display:grid;grid-template-columns:52px minmax(0,1fr)}
+.qav div+div{margin-top:4px}
+.qav dt{font-weight:600;color:var(--main)}
+details{margin:12px 0 0 52px}
+summary{display:inline-block;cursor:pointer;font-weight:600;padding:2px 0;list-style:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+summary::-webkit-details-marker{display:none}
+.fn{margin-top:12px;font-size:15px;color:var(--sub)}
+pre{margin:6px 0 10px;padding:16px 18px;background:#f5f7fa;border-radius:10px;overflow-x:auto;font:400 14px/1.75 Consolas,"D2Coding","SF Mono",Menlo,"Pretendard Variable",monospace;letter-spacing:0;tab-size:2}
+pre mark{display:inline-block;min-width:100%;background:#dfe9f6;color:inherit}
+.k,.d{color:#1f4e8c;font-weight:600}.s{color:#9a4a12}.n{color:#7a3e9d}pre .c{color:#5c6675}
+details a{font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.ba>div{background:var(--pale);border-radius:14px;padding:18px}
+.ba>div>b{display:block;font-weight:700;margin-bottom:12px}
+.ba p{margin-top:12px;font-size:16px;font-weight:500}
+.srv{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font-size:15.5px;font-weight:600;line-height:1.45}
+.srv span{display:grid;place-content:center;min-height:66px;padding:8px 6px;background:#fff;border:1px solid #b9c5d3;border-radius:9px}
+.srv small{display:block;font-size:15px;font-weight:500;color:var(--sub)}
+.srv .w{grid-column:1/-1;background:var(--main);border-color:var(--main);color:#fff}
+.srv .w small{color:inherit}
+.srv .o{border-style:dashed}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.num div{background:var(--pale);border-radius:14px;padding:22px 22px 20px}
+.num b{display:block;font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+.info{margin-top:34px}
+.info div{display:grid;grid-template-columns:108px minmax(0,1fr);gap:16px;padding:7px 0}
+.info dt{color:var(--sub)}
+.info a{text-underline-offset:5px;text-decoration-thickness:1px}
+.nx{display:flex;justify-content:space-between;gap:16px;margin-top:56px;border-top:1px solid var(--line);padding-top:18px}
+.nx a{display:inline-flex;align-items:center;gap:10px;padding:10px 0;font-weight:600;text-decoration:none}
+.nx a:hover{color:var(--main)}
+
+footer{margin-top:108px;border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:30px 0 44px}
+footer a{display:inline-flex;align-items:center;gap:9px;text-underline-offset:5px;text-decoration-thickness:1px}
+
+@media (max-width:860px){
+.in{width:calc(100% - 40px)}
+.top .in{height:60px}
+.top nav{gap:0;margin-right:-8px}
+.top nav a{padding:10px 8px}
+.hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:48px 0 52px}
+.job{font-size:25px;margin-top:12px}
+.hero .say,.pj .say{font-size:18px}
+section{padding-top:58px}
+h2{font-size:28px}
+.cards{grid-template-columns:minmax(0,1fr)}
+.fig{padding:10px;margin-inline:-6px}
+.fig>div{padding:16px 12px}
+.rows>div{grid-template-columns:minmax(0,1fr);gap:2px}
+.pj{padding-top:22px}
+.pj section{padding-top:52px}
+.feats{grid-template-columns:minmax(0,1fr);gap:30px}
+.th{height:auto;padding:16px}
+.th img{height:auto;aspect-ratio:736/458}
+.cmp th,.cmp td{padding:12px 10px 12px 0;font-size:16px}
+.ba{grid-template-columns:minmax(0,1fr)}
+details{margin-left:0}
+.num b{font-size:23px}
+.num div{padding:18px 16px}
+.info div{grid-template-columns:minmax(0,1fr);gap:0;padding:9px 0}
+footer{margin-top:76px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 가기</a>
+<header class="top" id="top"><div class="in"><a class="nm" href="#home">김민승</a><nav aria-label="메뉴"><a href="#projects">프로젝트</a><a href="#system">구성도</a><a href="#skills">기술</a><a href="#edu">교육·수상</a></nav></div></header>
+
+<main id="main">
+<div class="in" id="home">
+<div class="hero">
+<div><h1>김민승</h1><p class="job">풀스택 개발자</p></div>
+<div><p class="say">화면부터 서버까지 직접 만드는 신입 풀스택 개발자입니다. 로그인, 실시간 채팅, 결제 기능을 만들었고, 팀으로 만든 환승인생은 지금 실제로 서비스 중입니다. 금액과 권한은 서버에서 다시 확인하고, 만든 뒤에도 문제를 찾아 고칩니다.</p>
+<p class="btn"><a href="https://www.nextlife.now" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>환승인생 열어 보기</a><a href="https://github.com/msjbkim03-svg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a></p>
+<a class="mail" href="mailto:msjbkim@naver.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg>msjbkim@naver.com</a></div>
+</div>
+
+<section id="projects"><h2>대표 프로젝트</h2>
+<div class="cards">
+<a class="card" href="#life"><div class="th"><img src="img/village.jpg" alt="환승인생 마을에서 말풍선으로 대화하는 화면" width="736" height="458"></div><div class="bd"><p class="st">2차 프로젝트, 최우수상</p><h3>환승인생<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>3명이 만든 인생 시뮬레이터 웹 게임입니다. 로그인, 마을 채팅, 인생 전시회, 코스튬 상점을 맡아 요구사항 43개 중 21개를 만들었습니다.</p><small>React 19, Spring Boot 4, MyBatis, Oracle, WebSocket</small></div></a>
+<a class="card" href="#v3"><div class="th"><div class="ps"><b>로그인 토큰 하나의 유효 시간</b><div class="bar"><span>전</span><i style="--n:100%;--c:#a9b5c4"></i><strong>3시간</strong></div><div class="bar"><span>후</span><i style="--n:16.7%;--c:var(--main)"></i><strong>30분</strong></div><div class="good"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5.500-6.500"/></svg>쓴 토큰이 다시 오면 모두 삭제</div></div></div><div class="bd"><p class="st">고도화, 혼자 진행</p><h3>환승인생 v3<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>로그인 토큰과 채팅 구조를 혼자 다시 설계했습니다. JUnit 테스트 32개를 작성해 확인하고 실제 서비스에 반영했습니다.</p><small>Redis, JWT, WebSocket, JUnit</small></div></a>
+<a class="card" href="#live"><div class="th"><img src="img/room.jpg" alt="환승인생의 인생 전시회 전시실 화면" width="1500" height="787"></div><div class="bd"><p class="st">상용화 버전, 서비스 중</p><h3>nextlife.now<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>고도화한 코드를 합쳐 지금 서비스하는 버전입니다. 인생 전시회에 실시간 꽃 알림을 더하고, 로그인과 채팅의 보안을 보강했습니다.</p><small>React 19, Spring Boot 4, Redis, WebSocket</small></div></a>
+<a class="card" href="#gott"><div class="th"><div class="ps"><b>결제를 저장하기 전에</b><div class="eq"><span>서버가 다시 계산한 금액</span><span>PortOne에 조회한 실제 금액</span></div><div class="good"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5.500-6.500"/></svg>두 금액이 같을 때만 저장</div></div></div><div class="bd"><p class="st">1차 프로젝트</p><h3>GOTT<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>4명이 만든 여행 예약 사이트입니다. 결제와 부분 환불, 마일리지, 쿠폰, 여행 플래너, 마이페이지를 맡았습니다.</p><small>Java 11, Spring MVC, JSP, Oracle, PortOne</small></div></a>
+</div></section>
+
+<section id="system"><h2>시스템 구성도</h2><p class="lead">지금 nextlife.now에서 서비스하는 환승인생의 구성입니다.</p><div class="fig"><div><figure class="ar" aria-label="환승인생 시스템 구성도">
+<div class="ar-g">
+<div class="ar-u"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><div><strong>사용자</strong><span>웹 브라우저</span></div></div></div>
+<div class="ar-l one"><div><span>접속</span><i></i></div></div>
+<div class="ar-z"><b>Firebase Hosting</b><div class="ar-b"><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="1.5"/><path d="M2.5 8.5h19M6 6.3h.01M9 6.3h.01"/></svg><div><strong>React 19</strong><span>로그인, 채팅, 전시회, 상점 화면</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><div><strong>axios</strong><span>토큰을 붙이고 만료되면 재발급</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v12H10l-5 4v-4H3z"/></svg><div><strong>STOMP</strong><span>채팅 연결, 끊기면 다시 연결</span></div></div></div></div>
+<div class="ar-l"><div><span>REST API</span><i></i></div><div><span>WebSocket</span><i></i></div></div>
+<div class="ar-z"><b>GCP VM</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><strong>nginx</strong><span>HTTPS, 실제 접속 주소 전달</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg><div><strong>Spring Boot 4</strong><span>REST API, 채팅, JWT 검사</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5L5 14h6l-1 7.5L19 10h-6.500z"/></svg><div><strong>Redis</strong><span>Refresh 토큰, 접속자 명단</span></div></div></div></div>
+<div class="ar-l"><div><span>MyBatis</span><i></i></div><div><span>REST, SMTP</span><i></i></div></div>
+<div class="ar-s"><div class="ar-z"><b>AWS</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><div><strong>Oracle</strong><span>회원, 채팅, 전시회, 게임 기록</span></div></div></div></div><div class="ar-z"><b>외부 서비스</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="1.500"/><path d="M8 10.500V7a4 4 0 018 0v3.500"/></svg><div><strong>Google</strong><span>로그인, 로봇 확인</span></div></div><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="1.500"/><path d="M3 6.500l9 7 9-7"/></svg><div><strong>Gmail</strong><span>이메일 인증번호</span></div></div><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg><div><strong>Gemini</strong><span>인생 이야기 (팀원)</span></div></div></div></div></div>
+</div>
+<div class="ar-d"><b>자동 배포</b><ol><li>GitHub에 push</li><li>GitHub Actions가 빌드</li><li>GCP VM에 올리고 재시작</li></ol></div>
+<div class="ar-c">색칠한 칸에 제가 맡은 코드가 있습니다. 자동 배포 설정은 팀원이 만들었습니다.</div>
+</figure></div></div></section>
+
+<section id="skills"><h2>기술</h2><dl class="rows"><div><dt>프론트엔드</dt><dd>React 19, Vite, React Router, axios, JSP, jQuery</dd></div><div><dt>백엔드</dt><dd>Java, Spring Boot 4, Spring MVC, MyBatis, JdbcTemplate, WebSocket(STOMP)</dd></div><div><dt>데이터베이스</dt><dd>Oracle, Redis</dd></div><div><dt>인증과 보안</dt><dd>JWT, BCrypt, Google OAuth 2.0, reCAPTCHA v2</dd></div><div><dt>배포</dt><dd>GCP VM, nginx, Firebase Hosting, GitHub Actions</dd></div><div><dt>도구</dt><dd>JUnit, Maven, Git, GitHub</dd></div></dl></section>
+
+<section id="edu"><h2>교육·수상</h2><dl class="rows"><div><dt>프로젝트 최우수상</dt><dd>환승인생, 한국정보교육원</dd><dd><span>2026.12</span></dd></div><div><dt>교육 수료</dt><dd>한국정보교육원 Java 풀스택 개발 과정</dd><dd><span>2026.06 ~ 2026.12</span></dd></div></dl></section>
+</div>
+
+<article class="in pj" id="p-life" data-t="환승인생" hidden><div class="c">
+<a class="back" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>프로젝트 목록</a>
+<h1 tabindex="-1">환승인생</h1><p class="role">2차 팀 프로젝트, 3명, 최우수상</p>
+<p class="say">태어난 나라와 매년의 선택에 따라 한 사람의 일생이 흘러가는 웹 게임입니다. 게임 "80억분의 1"에서 영감을 받았습니다. 저는 요구사항 43개 중 21개를 맡아 그 기능의 화면과 서버를 함께 만들었습니다.</p>
+<p class="btn"><a href="https://www.nextlife.now" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>서비스 열어 보기</a><a href="https://github.com/msjbkim03-svg/lifeproject-backend" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>서버 코드</a><a href="https://github.com/msjbkim03-svg/lifeproject-frontend" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>화면 코드</a></p>
+<section><h2>만든 기능</h2><div class="feats"><figure><img src="img/village.jpg" alt="마을에서 말풍선으로 대화하는 화면" width="736" height="458" loading="lazy"><figcaption><h3>실시간 마을 채팅</h3><ul><li>같은 나라에 사는 사람끼리 캐릭터로 이동하며 대화</li><li>그 나라에 사는 사람만 듣도록 구독 권한 검사</li><li>장소별 대화 정원 10명, 3초 도배 제한, 금칙어</li></ul></figcaption></figure><figure><img src="img/list.jpg" alt="인생 전시회 목록 화면" width="985" height="613" loading="lazy"><figcaption><h3>인생 전시회</h3><ul><li>끝난 인생을 전시로 여는 목록과 전시실</li><li>꽃과 방명록, 카카오톡 공유</li><li>같은 사람은 하루에 한 번만 세는 조회수</li></ul></figcaption></figure><figure><img src="img/costume.jpg" alt="코스튬 상점 화면" width="736" height="458" loading="lazy"><figcaption><h3>코스튬 상점</h3><ul><li>상품 그림 35종 중 28종을 직접 디자인</li><li>사는 나라의 1인당 GDP에 맞춘 가격, 탈것 나이 제한</li><li>잔액 확인과 차감을 UPDATE 한 문장으로 처리</li></ul></figcaption></figure><figure><img src="img/login.jpg" alt="로그인에 실패한 뒤 로봇 확인이 나온 화면" width="736" height="458" loading="lazy"><figcaption><h3>회원과 로그인</h3><ul><li>가입, 로그인, 아이디·비밀번호 찾기, 마이페이지</li><li>구글 로그인, 이메일 인증번호</li><li>5번 틀리면 로봇 확인(reCAPTCHA)</li></ul></figcaption></figure></div><p class="note">관리자용 회원 관리와 채팅·금칙어 관리, 퀘스트 선택 화면도 만들었습니다. 화면은 지금 서비스를 캡처한 것이고, 마을 배경은 팀원이 만들었습니다.</p></section>
+</div>
+<section><div class="c"><h2>시스템 구성도</h2></div><div class="fig"><div><figure class="ar" aria-label="환승인생 시스템 구성도">
+<div class="ar-g">
+<div class="ar-u"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><div><strong>사용자</strong><span>웹 브라우저</span></div></div></div>
+<div class="ar-l one"><div><span>접속</span><i></i></div></div>
+<div class="ar-z"><b>Firebase Hosting</b><div class="ar-b"><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="1.5"/><path d="M2.5 8.5h19M6 6.3h.01M9 6.3h.01"/></svg><div><strong>React 19</strong><span>로그인, 채팅, 전시회, 상점 화면</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><div><strong>axios</strong><span>요청마다 로그인 토큰을 붙임</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v12H10l-5 4v-4H3z"/></svg><div><strong>STOMP</strong><span>채팅 연결, 끊기면 다시 연결</span></div></div></div></div>
+<div class="ar-l"><div><span>REST API</span><i></i></div><div><span>WebSocket</span><i></i></div></div>
+<div class="ar-z"><b>GCP VM</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><strong>nginx</strong><span>HTTPS, 실제 접속 주소 전달</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg><div><strong>Spring Boot 4</strong><span>REST API, 채팅과 접속자 명단, JWT 검사</span></div></div></div></div>
+<div class="ar-l"><div><span>MyBatis</span><i></i></div><div><span>REST, SMTP</span><i></i></div></div>
+<div class="ar-s"><div class="ar-z"><b>AWS</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><div><strong>Oracle</strong><span>회원, 채팅, 전시회, 게임 기록</span></div></div></div></div><div class="ar-z"><b>외부 서비스</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="1.500"/><path d="M8 10.500V7a4 4 0 018 0v3.500"/></svg><div><strong>Google</strong><span>로그인, 로봇 확인</span></div></div><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="1.500"/><path d="M3 6.500l9 7 9-7"/></svg><div><strong>Gmail</strong><span>이메일 인증번호</span></div></div><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg><div><strong>Gemini</strong><span>인생 이야기 (팀원)</span></div></div></div></div></div>
+</div>
+<div class="ar-d"><b>자동 배포</b><ol><li>GitHub에 push</li><li>GitHub Actions가 빌드</li><li>GCP VM에 올리고 재시작</li></ol></div>
+<div class="ar-c">2차 프로젝트 때의 구성입니다. 색칠한 칸에 제가 맡은 코드가 있습니다. 자동 배포 설정은 팀원이 만들었습니다.</div>
+</figure></div></div></section>
+<div class="c"><section><h2>해결한 문제</h2><p>팀 프로젝트 때의 코드입니다. 채팅 접속자 명단은 그 뒤 <a href="#v3">v3 고도화</a>에서 Redis로 옮겼습니다.</p><article class="pb"><h3>창을 닫아도 캐릭터가 남음</h3><dl class="qav">
+<div><dt>문제</dt><dd>브라우저를 그냥 닫으면 퇴장 메시지를 보내지 못합니다.</dd></div>
+<div><dt>해결</dt><dd>퇴장 메시지, 연결이 끊겼을 때의 이벤트, 창이 닫힐 때의 keepalive 요청을 겹쳐 어느 하나만 도착해도 빠지게 했습니다.</dd></div>
+<div><dt>확인</dt><dd>창 하나를 닫으면 다른 창에서 캐릭터가 사라지고 접속자 수가 줄어듭니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">ChatController.java</p><pre tabindex="0" role="region" aria-label="ChatController.java 코드"><code><span class="d">@EventListener</span>
+<mark><span class="k">public</span> <span class="k">void</span> <span class="f">leave</span>(SessionDisconnectEvent event) {</mark>
+  String countryCode = service.leave(event.getSessionId());
+  <span class="k">if</span> (countryCode != <span class="k">null</span>) {
+    sendPlayers(countryCode);
+  }
+}</code></pre><a href="https://github.com/msjbkim03-svg/lifeproject-backend/blob/e59deb95c7b86430092ab1dbd743eb4433ab230e/src/main/java/com/example/demo/chat/ChatController.java#L95-L110" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article><article class="pb"><h3>동시 입장 때 명단이 꼬임</h3><dl class="qav">
+<div><dt>문제</dt><dd>여러 사람이 동시에 들어오고 말하면 같은 접속자 명단을 함께 고치게 됩니다.</dd></div>
+<div><dt>해결</dt><dd>명단은 ConcurrentHashMap으로 관리하고, 3초 도배 검사는 compute() 한 번으로 검사와 기록을 같이 처리했습니다.</dd></div>
+<div><dt>확인</dt><dd>탭을 2개 열어도 다른 사람 화면에는 캐릭터가 하나만 보입니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">ChatService.java</p><pre tabindex="0" role="region" aria-label="ChatService.java 코드"><code><span class="k">long</span> now = System.currentTimeMillis();
+<span class="k">boolean</span>[] blocked = { <span class="k">false</span> };
+<mark>lastChatAt.compute(memberId, (k, prev) -&gt; {</mark>
+  <span class="k">if</span> (prev != <span class="k">null</span> &amp;&amp; now - prev &lt; CHAT_COOLDOWN_MS) {
+    blocked[<span class="n">0</span>] = <span class="k">true</span>;
+    <span class="k">return</span> prev;
+  }
+  <span class="k">return</span> now;
+});
+<span class="k">if</span> (blocked[<span class="n">0</span>]) {
+  <span class="k">return</span> <span class="s">"</span><span class="s">잠시 뒤에 다시 말해 주세요. (3초 제한)</span><span class="s">"</span>;
+}</code></pre><a href="https://github.com/msjbkim03-svg/lifeproject-backend/blob/e59deb95c7b86430092ab1dbd743eb4433ab230e/src/main/java/com/example/demo/chat/ChatService.java#L126-L138" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article><article class="pb"><h3>구글 로그인으로 남의 계정에 들어갈 수 있음</h3><dl class="qav">
+<div><dt>문제</dt><dd>이메일이 같다고 자동으로 연결하면 다른 사람 계정에 들어갈 수 있습니다.</dd></div>
+<div><dt>해결</dt><dd>구글로 가입한 계정이 아니면 409로 막고, 구글 토큰의 발급 대상과 이메일 인증 여부를 서버에서 검사합니다.</dd></div>
+<div><dt>확인</dt><dd>일반 가입에 쓴 이메일로 구글 로그인을 하면 안내와 함께 막힙니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">MemberController.java</p><pre tabindex="0" role="region" aria-label="MemberController.java 코드"><code><span class="c">// 일반 회원가입으로 이미 등록된 이메일이면 구글 로그인 자동 연결 차단 (선가입 계정 탈취 방지)</span>
+<mark><span class="k">if</span> (!service.isGoogleAccount(member)) {</mark>
+  <span class="k">return</span> ResponseEntity.status(<span class="n">409</span>)
+      .body(Map.of(<span class="s">"</span><span class="s">message</span><span class="s">"</span>, <span class="s">"</span><span class="s">이미 일반 회원가입으로 등록된 이메일이에요. 아이디와 비밀번호로 로그인해 주세요.</span><span class="s">"</span>));
+}</code></pre><a href="https://github.com/msjbkim03-svg/lifeproject-backend/blob/e59deb95c7b86430092ab1dbd743eb4433ab230e/src/main/java/com/example/demo/member/MemberController.java#L144-L148" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article><article class="pb"><h3>모든 접속이 127.0.0.1로 기록됨</h3><dl class="qav">
+<div><dt>문제</dt><dd>nginx를 거치면서 실제 접속 주소가 가려져 로그인 실패를 사람마다 셀 수 없었습니다.</dd></div>
+<div><dt>해결</dt><dd>forward-headers 설정으로 원래 접속 주소를 쓰게 했습니다.</dd></div>
+<div><dt>확인</dt><dd>PC에서 5번 틀리면 PC에만 로봇 확인이 뜨고, 다른 네트워크의 휴대폰에는 뜨지 않습니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">application.properties</p><pre tabindex="0" role="region" aria-label="application.properties 코드"><code>server.port=<span class="s">8080</span>
+<mark>server.forward-headers-strategy=<span class="s">native</span></mark></code></pre><a href="https://github.com/msjbkim03-svg/lifeproject-backend/blob/e59deb95c7b86430092ab1dbd743eb4433ab230e/src/main/resources/application.properties#L4" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article></section>
+<section><h2>결과</h2><div class="num"><div><b>43개 중 21개</b>맡아서 만든 요구사항</div><div><b>최우수상</b>한국정보교육원 프로젝트</div></div>
+<dl class="info"><div><dt>기간</dt><dd>2026.11.16 ~ 2026.12.09</dd></div><div><dt>사용 기술</dt><dd>React 19, Spring Boot 4, MyBatis, Oracle, WebSocket(STOMP), GCP, nginx</dd></div></dl></section>
+<nav class="nx" aria-label="다른 프로젝트"><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>프로젝트 목록</a><a href="#v3">환승인생 v3<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav></div></article>
+
+<article class="in pj" id="p-v3" data-t="환승인생 v3" hidden><div class="c">
+<a class="back" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>프로젝트 목록</a>
+<h1 tabindex="-1">환승인생 v3</h1><p class="role">고도화, 혼자 진행</p>
+<p class="say">팀 프로젝트의 한계였던 로그인 토큰과 채팅 접속자 명단을 혼자 다시 설계했습니다. 테스트로 확인한 뒤 실제 서비스에 반영했습니다.</p>
+<p class="btn"><a href="https://github.com/msjbkim03-svg/lifeproject-backend-v3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>서버 코드</a><a href="https://github.com/msjbkim03-svg/lifeproject-frontend-v3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>화면 코드</a></p>
+<section><h2>채팅 구조: 서버가 두 대가 되면?</h2><p>접속자 명단이 서버 메모리에 있어서, 서버를 늘리면 같은 마을에 있어도 서로 보이지 않게 됩니다. 명단을 Redis 한 곳으로 옮겼습니다.</p>
+<div class="ba"><div><b>전</b><div class="srv"><span class="o">서버 A<small>명단: 가, 나</small></span><span class="o">서버 B<small>명단: 다, 라</small></span></div><p>가와 다가 서로 보이지 않습니다.</p></div><div><b>후</b><div class="srv"><span>서버 A</span><span>서버 B</span><span class="w">Redis<small>명단: 가, 나, 다, 라</small></span></div><p>네 사람이 같은 명단을 봅니다.</p></div></div></section>
+<section><h2>로그인 구조: 토큰을 빼앗기면?</h2><p>3시간짜리 토큰 하나를 쓰는 동안 계속 연장해 주는 방식이었습니다. 짧은 토큰과 긴 토큰으로 나누고, 긴 토큰은 쓸 때마다 새것으로 바꿉니다.</p>
+<div class="ba"><div><b>전</b><div class="srv"><span class="o" style="grid-column:1/-1">토큰 하나<small>3시간, 쓰면 연장</small></span></div><p>비밀번호를 바꾸기 전에는 서버에서 끊을 수 없습니다.</p></div><div><b>후</b><div class="srv"><span>Access<small>30분</small></span><span>Refresh<small>14일, 한 번만 사용</small></span></div><p>쓴 Refresh가 다시 오면 그 회원의 Refresh를 모두 지웁니다.</p></div></div></section>
+<section><h2>해결한 문제</h2><article class="pb"><h3>서버를 늘리면 접속자 명단이 나뉨</h3><dl class="qav">
+<div><dt>문제</dt><dd>명단이 서버 메모리에 있어 서버를 늘리면 서로 다른 명단을 보게 됩니다.</dd></div>
+<div><dt>해결</dt><dd>명단과 3초 제한을 Redis로 옮기고, 메시지는 Pub/Sub으로 모든 서버에 전달합니다.</dd></div>
+<div><dt>확인</dt><dd>서버 A와 B에 붙은 사람이 같은 명단을 보는지 JUnit 테스트로 확인했습니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">ChatBroadcaster.java</p><pre tabindex="0" role="region" aria-label="ChatBroadcaster.java 코드"><code><span class="c">// destination 은 /topic/chat/... 주소, payload 는 ChatDTO · 명단(List) · ChatPlayerDTO</span>
+<span class="k">public</span> <span class="k">void</span> <span class="f">send</span>(String destination, Object payload) {
+  <span class="k">byte</span>[] json = toJson(payload);
+  <span class="k">try</span> {
+<mark>    redis.convertAndSend(CHANNEL, destination + <span class="s">"</span><span class="s">\</span><span class="s">n</span><span class="s">"</span> + <span class="k">new</span> String(json, StandardCharsets.UTF_8));</mark>
+  } <span class="k">catch</span> (RuntimeException e) {
+    log.warn(<span class="s">"</span><span class="s">Redis 방송 실패 → 이 서버에만 전달: {}</span><span class="s">"</span>, e.getMessage());
+    deliverLocal(destination, json);
+  }
+}</code></pre><a href="https://github.com/msjbkim03-svg/lifeproject-backend-v3/blob/a1e8e04177bd1ee39e8219e1ff9063372e3d1792/src/main/java/com/example/demo/chat/ChatBroadcaster.java#L44-L64" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article><article class="pb"><h3>빼앗긴 토큰을 서버에서 끊기 어려움</h3><dl class="qav">
+<div><dt>문제</dt><dd>3시간짜리 토큰 하나를 쓰는 동안 계속 연장해 주는 방식이라, 비밀번호를 바꾸기 전에는 서버에서 끊을 수 없었습니다.</dd></div>
+<div><dt>해결</dt><dd>Access 30분과 Refresh 14일로 나누고, Refresh는 쓸 때마다 새것으로 바꿉니다. 이미 쓴 Refresh가 10초가 지난 뒤에 다시 오면 훔친 것으로 보고 그 회원의 Refresh를 모두 지웁니다.</dd></div>
+<div><dt>확인</dt><dd>같은 토큰으로 동시에 20번 요청해도 한 번만 성공하는지 JUnit 테스트로 확인했습니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">RefreshTokenService.java</p><pre tabindex="0" role="region" aria-label="RefreshTokenService.java 코드"><code><span class="k">public</span> Owner <span class="f">consume</span>(String token) {
+  <span class="k">if</span> (token == <span class="k">null</span> || token.isEmpty() || token.length() &gt; <span class="n">200</span>) <span class="k">return</span> <span class="k">null</span>;
+  String hash = hash(token);
+  String v = redis.execute(TAKE, List.of(KEY + hash, USED + hash));
+  <span class="k">if</span> (v == <span class="k">null</span>) <span class="k">return</span> <span class="k">null</span>;
+<mark>  <span class="k">if</span> (v.startsWith(<span class="s">"</span><span class="s">REUSE:</span><span class="s">"</span>)) {</mark>
+    String[] u = v.substring(<span class="n">6</span>).split(<span class="s">"</span><span class="s">\\</span><span class="s">|</span><span class="s">"</span>, -<span class="n">1</span>);
+    <span class="k">try</span> {
+      <span class="k">long</span> rotatedAt = u.length &gt; <span class="n">1</span> ? Long.parseLong(u[<span class="n">1</span>]) : <span class="n">0</span>L;
+      <span class="k">if</span> (System.currentTimeMillis() - rotatedAt &gt; reuseGraceMs) {
+<mark>        revokeAll(Integer.parseInt(u[<span class="n">0</span>])); <span class="c">// 시간이 꽤 지난 옛 토큰 = 훔친 것으로 봄</span></mark>
+      }
+    } <span class="k">catch</span> (NumberFormatException e) {
+      <span class="c">// 형식이 깨진 값이면 무시</span>
+    }
+    <span class="k">return</span> <span class="k">null</span>;
+  }</code></pre><a href="https://github.com/msjbkim03-svg/lifeproject-backend-v3/blob/a1e8e04177bd1ee39e8219e1ff9063372e3d1792/src/main/java/com/example/demo/auth/RefreshTokenService.java#L107-L137" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article><article class="pb"><h3>옛 버전 Redis에서 명령이 실패함</h3><dl class="qav">
+<div><dt>문제</dt><dd>토큰을 읽으면서 지우는 GETDEL 명령은 Redis 6.2부터 있어서, 그보다 낮은 버전에서는 실패했습니다.</dd></div>
+<div><dt>해결</dt><dd>읽기와 지우기를 Lua 스크립트 하나로 묶어, 옛 버전에서도 중간에 다른 요청이 끼어들지 못하게 했습니다.</dd></div>
+<div><dt>확인</dt><dd>발급한 토큰을 한 번만 쓸 수 있는지 JUnit 테스트로 확인했습니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">RefreshTokenService.java</p><pre tabindex="0" role="region" aria-label="RefreshTokenService.java 코드"><code><span class="k">private</span> <span class="k">static</span> <span class="k">final</span> DefaultRedisScript&lt;String&gt; GET_DEL = <span class="k">new</span> DefaultRedisScript&lt;&gt;(
+<mark>    <span class="s">"local v = redis.call('GET', KEYS[1]) if v then redis.call('DEL', KEYS[1]) end return v"</span>, String.class);</mark></code></pre><a href="https://github.com/msjbkim03-svg/lifeproject-backend-v3/blob/a1e8e04177bd1ee39e8219e1ff9063372e3d1792/src/main/java/com/example/demo/auth/RefreshTokenService.java#L40-L41" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article></section>
+<section><h2>결과</h2><div class="num"><div><b>3시간에서 30분으로</b>로그인 토큰 하나의 유효 시간</div><div><b>32개</b>직접 작성한 JUnit 테스트</div></div>
+<dl class="info"><div><dt>기간</dt><dd>2026.12.03 ~ 2026.12.11</dd></div><div><dt>사용 기술</dt><dd>Spring Boot 4, Redis(Hash, Lua, Pub/Sub), JUnit</dd></div></dl></section>
+<nav class="nx" aria-label="다른 프로젝트"><a href="#life"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>환승인생</a><a href="#live">상용화 버전<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav></div></article>
+
+<article class="in pj" id="p-live" data-t="환승인생 상용화 버전" hidden><div class="c">
+<a class="back" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>프로젝트 목록</a>
+<h1 tabindex="-1">환승인생 상용화 버전</h1><p class="role">팀 서비스, nextlife.now에서 운영 중</p>
+<p class="say">혼자 고도화한 로그인과 채팅을 팀 코드에 합쳐 지금 서비스하는 버전입니다. 합친 뒤에는 인생 전시회를 새로 꾸미고, 로그인과 채팅에서 찾은 보안 문제를 고쳤습니다.</p>
+<p class="btn"><a href="https://www.nextlife.now" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>서비스 열어 보기</a><a href="https://github.com/msjbkim03-svg/nextlife-backend" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>서버 코드</a><a href="https://github.com/msjbkim03-svg/nextlife-frontend" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>화면 코드</a></p>
+<section><h2>실시간 인생 전시회</h2><p>누군가 꽃을 남기면 전시를 보고 있는 모든 사람의 화면에 WebSocket으로 바로 알리고, 캐릭터가 꽃다발을 들고 걸어옵니다.</p>
+<figure class="wide"><img src="img/room.jpg" alt="인생 전시회의 전시실 화면. 초상화와 꽃을 전하는 자리가 있다" width="1500" height="787" loading="lazy"><figcaption>전시실 화면</figcaption></figure></section>
+<section><h2>2차 프로젝트와 달라진 점</h2><table class="cmp"><thead><tr><th scope="col">기능</th><th scope="col">2차 프로젝트</th><th scope="col">상용화 버전</th></tr></thead><tbody>
+<tr><th scope="row">로그인</th><td>3시간 토큰 하나</td><td>Access 30분, Refresh 14일</td></tr>
+<tr><th scope="row">접속자 명단</th><td>서버 메모리</td><td>Redis</td></tr>
+<tr><th scope="row">전시회 꽃 알림</th><td>전시를 다시 열어야 보임</td><td>보고 있는 화면에 바로 표시</td></tr>
+</tbody></table></section>
+</div>
+<section><div class="c"><h2>시스템 구성도</h2></div><div class="fig"><div><figure class="ar" aria-label="환승인생 상용화 버전 시스템 구성도">
+<div class="ar-g">
+<div class="ar-u"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><div><strong>사용자</strong><span>웹 브라우저</span></div></div></div>
+<div class="ar-l one"><div><span>접속</span><i></i></div></div>
+<div class="ar-z"><b>Firebase Hosting</b><div class="ar-b"><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="1.5"/><path d="M2.5 8.5h19M6 6.3h.01M9 6.3h.01"/></svg><div><strong>React 19</strong><span>로그인, 채팅, 전시회, 상점 화면</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><div><strong>axios</strong><span>토큰을 붙이고 만료되면 재발급</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v12H10l-5 4v-4H3z"/></svg><div><strong>STOMP</strong><span>채팅 연결, 끊기면 다시 연결</span></div></div></div></div>
+<div class="ar-l"><div><span>REST API</span><i></i></div><div><span>WebSocket</span><i></i></div></div>
+<div class="ar-z"><b>GCP VM</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><strong>nginx</strong><span>HTTPS, 실제 접속 주소 전달</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg><div><strong>Spring Boot 4</strong><span>REST API, 채팅, JWT 검사</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5L5 14h6l-1 7.5L19 10h-6.500z"/></svg><div><strong>Redis</strong><span>Refresh 토큰, 접속자 명단</span></div></div></div></div>
+<div class="ar-l"><div><span>MyBatis</span><i></i></div><div><span>REST, SMTP</span><i></i></div></div>
+<div class="ar-s"><div class="ar-z"><b>AWS</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><div><strong>Oracle</strong><span>회원, 채팅, 전시회, 게임 기록</span></div></div></div></div><div class="ar-z"><b>외부 서비스</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="1.500"/><path d="M8 10.500V7a4 4 0 018 0v3.500"/></svg><div><strong>Google</strong><span>로그인, 로봇 확인</span></div></div><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="1.500"/><path d="M3 6.500l9 7 9-7"/></svg><div><strong>Gmail</strong><span>이메일 인증번호</span></div></div><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg><div><strong>Gemini</strong><span>인생 이야기 (팀원)</span></div></div></div></div></div>
+</div>
+<div class="ar-d"><b>자동 배포</b><ol><li>GitHub에 push</li><li>GitHub Actions가 빌드</li><li>GCP VM에 올리고 재시작</li></ol></div>
+<div class="ar-c">색칠한 칸에 제가 맡은 코드가 있습니다. 자동 배포 설정은 팀원이 만들었습니다.</div>
+</figure></div></div></section>
+<div class="c"><section><h2>해결한 문제</h2><article class="pb"><h3>채팅 서버 검사를 건너뛸 수 있음</h3><dl class="qav">
+<div><dt>문제</dt><dd>채팅방 주소(/topic)로 직접 메시지를 보내면 로그인, 3초 제한, 금칙어 검사를 거치지 않고 모두에게 전달됐습니다.</dd></div>
+<div><dt>해결</dt><dd>서버로 보내는 메시지는 검사를 거치는 /app 주소만 받고, 나머지는 버립니다.</dd></div>
+<div><dt>확인</dt><dd>검사가 없으면 가짜 메시지가 전달되고, 있으면 막히는 것을 JUnit 테스트로 확인했습니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">ChatSubscribeGuard.java</p><pre tabindex="0" role="region" aria-label="ChatSubscribeGuard.java 코드"><code><span class="k">if</span> (StompCommand.SEND.equals(acc.getCommand())) {
+  String sendDest = acc.getDestination();
+<mark>  <span class="k">return</span> sendDest != <span class="k">null</span> &amp;&amp; sendDest.startsWith(<span class="s">"/app/"</span>) ? message : <span class="k">null</span>;</mark>
+}</code></pre><a href="https://github.com/msjbkim03-svg/nextlife-backend/blob/09d6c69446483fb2fa4ab04602a51434e6403c56/src/main/java/com/example/demo/chat/ChatSubscribeGuard.java#L30-L33" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article><article class="pb"><h3>로그아웃해도 토큰이 살아 있음</h3><dl class="qav">
+<div><dt>문제</dt><dd>Access 토큰은 로그아웃한 뒤에도 만료될 때까지 최대 30분 동안 쓸 수 있었습니다.</dd></div>
+<div><dt>해결</dt><dd>로그아웃한 토큰의 해시를 남은 시간만큼 Redis에 적어 두고, 요청이 올 때 명단에 있으면 막습니다.</dd></div>
+<div><dt>확인</dt><dd>로그아웃한 토큰이 명단에 오르고, 길어도 30분 뒤에는 명단에서 지워지게 설정되는 것을 JUnit 테스트로 확인했습니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">AccessBlacklist.java</p><pre tabindex="0" role="region" aria-label="AccessBlacklist.java 코드"><code><span class="k">public</span> <span class="k">void</span> add(String token) {
+  <span class="k">if</span> (token == <span class="k">null</span> || token.isEmpty()) <span class="k">return</span>;
+  <span class="k">try</span> {
+    Date exp = jwt.verifyToken(token).getExpiresAt();
+    <span class="k">long</span> left = exp.getTime() - System.currentTimeMillis();
+    <span class="k">if</span> (left &gt; <span class="n">0</span>) {
+<mark>      redis.opsForValue().set(KEY + RefreshTokenService.hash(token), <span class="s">"1"</span>, left, TimeUnit.MILLISECONDS);</mark>
+    }
+  } <span class="k">catch</span> (Exception e) {
+    <span class="c">// 가짜·만료 토큰이거나 Redis 가 안 되면 적지 않음</span>
+  }
+}</code></pre><a href="https://github.com/msjbkim03-svg/nextlife-backend/blob/09d6c69446483fb2fa4ab04602a51434e6403c56/src/main/java/com/example/demo/auth/AccessBlacklist.java#L29-L40" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article><article class="pb"><h3>탭 두 개가 동시에 토큰을 새로 받음</h3><dl class="qav">
+<div><dt>문제</dt><dd>Refresh 토큰은 한 번만 쓸 수 있어서, 탭 두 개가 같은 토큰으로 동시에 요청하면 한쪽이 실패합니다.</dd></div>
+<div><dt>해결</dt><dd>Web Locks API로 탭끼리 차례를 지키고, 다른 탭이 먼저 받아 둔 토큰이 있으면 그것을 씁니다.</dd></div>
+<div><dt>확인</dt><dd>늦게 온 요청에 서버가 409로 답하고 로그인 쿠키는 지우지 않는 것을 JUnit 테스트로 확인했습니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">api.js</p><pre tabindex="0" role="region" aria-label="api.js 코드"><code><span class="c">// 여러 탭이 동시에 새로 받으려 할 때 차례대로 (지원하는 브라우저에서만, 아니면 그냥 실행)</span>
+<span class="k">if</span> (<span class="k">typeof</span> navigator !== <span class="s">'undefined'</span> &amp;&amp; navigator.locks?.request) {
+<mark>  <span class="k">return</span> navigator.locks.request(<span class="s">'lifeproject-token-refresh'</span>, run);</mark>
+}
+<span class="k">return</span> run();</code></pre><a href="https://github.com/msjbkim03-svg/nextlife-frontend/blob/e9fb105dfc2ee0eb6dd2a393e7dd9a8e4adbbc6a/src/api/api.js#L89-L93" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article></section>
+<section><h2>결과</h2><div class="num"><div><b>서비스 운영 중</b><a href="https://www.nextlife.now" target="_blank" rel="noopener">www.nextlife.now</a></div><div><b>47개</b>직접 작성한 JUnit 테스트, 고도화 때 쓴 32개 포함</div></div>
+<dl class="info"><div><dt>기간</dt><dd>2026.12.11 ~ 운영 중</dd></div><div><dt>사용 기술</dt><dd>React 19, Spring Boot 4, MyBatis, Oracle, Redis, WebSocket(STOMP), GCP, nginx</dd></div></dl></section>
+<nav class="nx" aria-label="다른 프로젝트"><a href="#v3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>환승인생 v3</a><a href="#gott">GOTT<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav></div></article>
+
+<article class="in pj" id="p-gott" data-t="GOTT" hidden><div class="c">
+<a class="back" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>프로젝트 목록</a>
+<h1 tabindex="-1">GOTT</h1><p class="role">1차 팀 프로젝트, 4명</p>
+<p class="say">숙소 검색부터 예약, 결제, 여행 일정까지 한곳에서 하는 여행 예약 사이트입니다. 저는 결제, 여행 플래너, 마이페이지를 맡았습니다.</p>
+<p class="btn"><a href="https://github.com/msjbkim03-svg/GOTT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>소스 코드</a></p>
+<section><h2>만든 기능</h2><figure class="wide"><img src="img/gott.jpg" alt="객실 금액에서 마일리지와 쿠폰을 뺀 최종 금액을 보여 주는 결제 화면" width="1440" height="898" loading="lazy"><figcaption>직접 만든 결제 화면(예시 데이터)</figcaption></figure>
+<ul class="list" style="margin-top:22px"><li><b>결제</b>: PortOne 결제 검증, 취소, 부분 환불</li><li><b>혜택</b>: 쿠폰과 마일리지 적용, 취소하면 복구</li><li><b>여행 플래너</b>: 카카오 지도에 날짜별 장소와 경로 표시, 일정 저장</li><li><b>마이페이지</b>: 예약 내역, 쿠폰함, 마일리지, 리뷰, 찜</li></ul></section></div>
+<section><div class="c"><h2>시스템 구성도</h2></div><div class="fig"><div><figure class="ar" aria-label="GOTT 시스템 구성도">
+<div class="ar-g">
+<div class="ar-u"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><div><strong>사용자</strong><span>웹 브라우저</span></div></div></div>
+<div class="ar-l one"><div><span>접속</span><i></i></div></div>
+<div class="ar-z"><b>화면</b><div class="ar-b"><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="1.5"/><path d="M2.5 8.5h19M6 6.3h.01M9 6.3h.01"/></svg><div><strong>JSP, jQuery</strong><span>결제, 플래너, 마이페이지</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="1.500"/><path d="M2.500 10h19M6 15h4"/></svg><div><strong>PortOne 결제창</strong><span>객실 요금을 카드로 결제</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500c-4-5-7-8-7-12a7 7 0 0114 0c0 4-3 7-7 12z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><strong>Kakao Map</strong><span>날짜별 장소와 이동 경로</span></div></div></div></div>
+<div class="ar-l"><div><span>페이지 요청</span><i></i></div><div><span>AJAX</span><i></i></div></div>
+<div class="ar-z"><b>Tomcat 9</b><div class="ar-b"><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg><div><strong>Spring MVC</strong><span>예약, 결제, 쿠폰, 플래너 처리</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.500 12.500l3 3 6-7"/></svg><div><strong>금액 확인</strong><span>실제 결제 금액과 비교</span></div></div><div class="ar-n me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3.500 9.500 8 14M4 9.500h10a5.500 5.500 0 010 11h-4"/></svg><div><strong>트랜잭션</strong><span>하나라도 실패하면 모두 되돌림</span></div></div></div></div>
+<div class="ar-l"><div><span>JdbcTemplate</span><i></i></div><div><span>REST API</span><i></i></div></div>
+<div class="ar-s"><div class="ar-z"><b>데이터</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><div><strong>Oracle</strong><span>예약, 쿠폰, 마일리지, 일정</span></div></div></div></div><div class="ar-z"><b>외부 서비스</b><div class="ar-b"><div class="ar-n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="1.500"/><path d="M2.500 10h19M6 15h4"/></svg><div><strong>PortOne API</strong><span>결제 조회, 취소, 부분 환불</span></div></div></div></div></div>
+</div>
+<div class="ar-d"><b>결제 순서</b><ol><li>결제창에서 결제</li><li>결제 번호와 예약 정보 전달</li><li>PortOne에 실제 금액 조회</li><li>계산한 금액과 같으면 저장</li></ol></div>
+<div class="ar-c">색칠한 칸에 제가 맡은 코드가 있습니다.</div>
+</figure></div></div></section>
+<div class="c"><section><h2>해결한 문제</h2><article class="pb"><h3>마일리지만 깎이고 예약은 안 남을 수 있음</h3><dl class="qav">
+<div><dt>문제</dt><dd>마일리지 차감, 예약 저장, 쿠폰 사용이 따로 실행됐습니다.</dd></div>
+<div><dt>해결</dt><dd>한 트랜잭션으로 묶고 SQL 결과가 1건이 아니면 모두 되돌립니다. 결제 금액은 서버가 다시 계산해 실제 결제된 금액과 비교합니다.</dd></div>
+<div><dt>확인</dt><dd>PortOne 테스트 결제로 결제부터 취소까지 정상 처리되는 것을 확인했습니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">ReservationService.java</p><pre tabindex="0" role="region" aria-label="ReservationService.java 코드"><code><mark><span class="d">@Transactional</span>(rollbackFor = Exception.class)</mark>
+…
+<span class="c">// 4. 실제 PortOne 결제 금액과 서버 계산 금액 비교</span>
+<span class="k">int</span> expectedPaid = priceAfterCoupon - mileage;
+
+<mark><span class="k">if</span> (paid != expectedPaid) {</mark>
+  <span class="k">throw</span> <span class="k">new</span> Exception(<span class="s">"</span><span class="s">실제 결제 금액과 예약 금액이 일치하지 않습니다.</span><span class="s">"</span>);
+}
+
+<span class="c">// 5. 사용 마일리지 차감</span>
+<span class="k">if</span> (mileage &gt; <span class="n">0</span>) {
+  <span class="k">int</span> mileageResult = rdao.reservationMileage(id, mileage);
+  <span class="k">if</span> (mileageResult != <span class="n">1</span>) {
+    <span class="k">throw</span> <span class="k">new</span> Exception(<span class="s">"</span><span class="s">마일리지 차감 실패</span><span class="s">"</span>);
+  }
+}</code></pre><a href="https://github.com/msjbkim03-svg/GOTT/blob/4fe7072df491a64dc4d3c6cab3316b8cdb70938f/src/main/java/com/kedu/services/ReservationService.java#L73-L86" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article><article class="pb"><h3>마일리지가 음수가 될 수 있음</h3><dl class="qav">
+<div><dt>문제</dt><dd>잔액을 확인하고 차감하는 사이에 다른 요청이 끼어들 수 있습니다.</dd></div>
+<div><dt>해결</dt><dd>UPDATE 한 문장에 잔액 조건을 넣어 확인과 차감을 한 번에 처리했습니다.</dd></div>
+<div><dt>확인</dt><dd>잔액보다 큰 마일리지를 쓰려고 하면 결제가 막힙니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">ReservationDAO.java</p><pre tabindex="0" role="region" aria-label="ReservationDAO.java 코드"><code><span class="k">public</span> <span class="k">int</span> <span class="f">reservationMileage</span>(String id, <span class="k">int</span> mileage) {
+<mark>  String sql = <span class="s">"</span><span class="s">update members set mileage = mileage - ? where id = ? and mileage &gt;= ?</span><span class="s">"</span>;</mark>
+  <span class="k">return</span> jdbc.update(sql, mileage, id, mileage);
+}</code></pre><a href="https://github.com/msjbkim03-svg/GOTT/blob/4fe7072df491a64dc4d3c6cab3316b8cdb70938f/src/main/java/com/kedu/dao/ReservationDAO.java#L40-L43" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article><article class="pb"><h3>이미 환불한 금액을 또 환불할 수 있음</h3><dl class="qav">
+<div><dt>문제</dt><dd>일부를 환불한 결제에 다시 환불을 요청할 수 있었습니다.</dd></div>
+<div><dt>해결</dt><dd>PortOne에서 이미 취소된 금액을 조회해 빼고, 남은 금액을 넘으면 거절합니다.</dd></div>
+<div><dt>확인</dt><dd>예약을 바꿔 금액이 줄면 차액만 환불됩니다.</dd></div>
+</dl>
+<details><summary>코드 보기</summary><p class="fn">ReservationController.java</p><pre tabindex="0" role="region" aria-label="ReservationController.java 코드"><code><span class="k">int</span> paidAmount = payment.path(<span class="s">"</span><span class="s">amount</span><span class="s">"</span>).path(<span class="s">"</span><span class="s">paid</span><span class="s">"</span>).asInt();
+<span class="k">if</span> (paidAmount &lt;= <span class="n">0</span>) <span class="k">return</span> <span class="s">"</span><span class="s">기존 결제 금액을 확인할 수 없습니다.</span><span class="s">"</span>;
+
+<span class="k">int</span> alreadyCancelled = payment.path(<span class="s">"</span><span class="s">amount</span><span class="s">"</span>).path(<span class="s">"</span><span class="s">cancelled</span><span class="s">"</span>).asInt(<span class="n">0</span>);
+<span class="k">int</span> cancellableAmount = paidAmount - alreadyCancelled;
+<mark><span class="k">if</span> (refundAmount &gt; cancellableAmount) <span class="k">return</span> <span class="s">"</span><span class="s">환불 가능 금액을 초과했습니다.</span><span class="s">"</span>;</mark></code></pre><a href="https://github.com/msjbkim03-svg/GOTT/blob/4fe7072df491a64dc4d3c6cab3316b8cdb70938f/src/main/java/com/kedu/controllers/ReservationController.java#L621-L626" target="_blank" rel="noopener">GitHub에서 이 줄 보기</a></details></article></section>
+<section><h2>결과</h2><div class="num"><div><b>70건</b>팀 저장소에 병합된 Pull Request</div><div><b>3가지를 한&nbsp;번에</b>예약, 마일리지, 쿠폰 저장</div></div>
+<dl class="info"><div><dt>기간</dt><dd>2026.09.29 ~ 2026.10.21</dd></div><div><dt>사용 기술</dt><dd>Java 11, Spring MVC, JSP, jQuery, JdbcTemplate, Oracle, PortOne V2, Kakao Map</dd></div></dl></section>
+<nav class="nx" aria-label="다른 프로젝트"><a href="#live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>상용화 버전</a><a href="#projects">프로젝트 목록<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav></div></article>
+</main>
+
+<footer><div class="in"><a href="mailto:msjbkim@naver.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg>msjbkim@naver.com</a><a href="#home">맨 위로</a></div></footer>
+
+<script>
+// 주소 끝의 #life, #v3, #live, #gott 를 보고 프로젝트 화면을 바꿉니다
+const home = document.getElementById("home");
+const pages = [...document.querySelectorAll(".pj")];
+const title = document.title;
+let homeY = 0; // 프로젝트를 열기 전에 보던 자리 (뒤로 가면 여기로)
+
+function show() {
+  const id = location.hash.slice(1);
+  const page = pages.find(p => p.id === "p-" + id);
+  if (page && !home.hidden) homeY = scrollY;
+  home.hidden = !!page;
+  pages.forEach(p => { p.hidden = p !== page; });
+  document.title = page ? page.dataset.t + ", 김민승" : title;
+  if (page) {
+    scrollTo({ top: 0, behavior: "instant" });
+    page.querySelector("h1").focus({ preventScroll: true });
+  } else if (id && id !== "home" && id !== "main") {
+    const to = document.getElementById(id);
+    if (to) to.scrollIntoView({ behavior: "instant" });
+  } else if (id !== "main") {
+    scrollTo({ top: id ? 0 : homeY, behavior: "instant" });
+  }
+}
+addEventListener("hashchange", show);
+document.querySelectorAll('a[href="#home"]').forEach(a => a.addEventListener("click", () => scrollTo(0, 0)));
+if (location.hash) show();
+</script>
+</body>
+</html>
