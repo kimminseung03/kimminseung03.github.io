@@ -444,7 +444,7 @@ footer{margin-top:76px}
 </div>
 <div class="ar-c">색칠한 칸에 제가 맡은 코드가 있습니다.</div>
 </figure></div></div></section>
-<div class="c"><section><h2>해결한 문제</h2><article class="pb"><h3>채팅 서버 검사를 건너뛸 수 있음</h3><dl class="qav">
+<div class="c"><section><h2>해결한 문제</h2><article class="pb"><h3>서버의 채팅 검사를 건너뛸 수 있음</h3><dl class="qav">
 <div><dt>문제</dt><dd>채팅방 주소(/topic)로 직접 메시지를 보내면 로그인, 3초 제한, 금칙어 검사를 거치지 않고 모두에게 전달됐습니다.</dd></div>
 <div><dt>해결</dt><dd>서버로 보내는 메시지는 검사를 거치는 /app 주소만 받고, 나머지는 버립니다.</dd></div>
 <div><dt>확인</dt><dd>검사가 없으면 가짜 메시지가 전달되고, 있으면 막히는 것을 JUnit 테스트로 확인했습니다.</dd></div>
